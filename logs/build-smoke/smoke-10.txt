@@ -1,0 +1,9 @@
+============================================================
+aDXC OS SUPPORT VIEW
+============================================================
+Version                         : 2.0.0-rc1
+Hostname                        : unknown
+Kernel                          : 6.1.146.1-microsoft-standard
+Operating System                : Microsoft Azure Linux 3.0
+
+This view provides operating system context for support teams.

@@ -1,0 +1,20 @@
+============================================================
+aDXC OPERATIONS CONSOLE
+============================================================
+Version                         : 2.0.0-rc1
+Framework                       : Profile-Driven Middleware Operations
+Installation                    : /mnt/data/adxc-demo-2.0.0-rc1
+Demo Readiness                  : 2.0 RC CANDIDATE
+
+FRAMEWORK SUMMARY
+  Templates Available           : 3
+  Profiles Available            : 3
+  Command Definitions           : 1
+
+QUICK COMMANDS
+  adxc-admin                    Administration console
+  adxc-cmd                      Command repository
+  adxc-help                     Help center
+  docs/README.md                Documentation entry point
+
+Demo flow: install -> verify -> help -> dashboard -> admin -> profile -> operations

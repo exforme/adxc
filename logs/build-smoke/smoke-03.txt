@@ -1,0 +1,17 @@
+============================================================
+aDXC OPERATIONS CONSOLE HELP - Version 2.0.0-rc1
+============================================================
+
+Usage:
+  adxc
+      Show operator dashboard.
+
+  adxc <PROFILE>
+      Show profile dashboard.
+
+Examples:
+  adxc
+  adxc MQ_MIQM_EXAMPLE
+
+Demo Message:
+  Operators see approved actions. Administrators own configuration.

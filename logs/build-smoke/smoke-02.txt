@@ -1,0 +1,15 @@
+============================================================
+aDXC INSTALLATION VERIFY - Version 2.0.0-rc1
+============================================================
+Install Path                    : /mnt/data/adxc-demo-2.0.0-rc1
+
+[ OK ] VERSION                      /mnt/data/adxc-demo-2.0.0-rc1/VERSION
+[ OK ] bin                          /mnt/data/adxc-demo-2.0.0-rc1/bin
+[ OK ] lib                          /mnt/data/adxc-demo-2.0.0-rc1/lib
+[ OK ] docs                         /mnt/data/adxc-demo-2.0.0-rc1/docs
+[ OK ] profiles                     /mnt/data/adxc-demo-2.0.0-rc1/profiles
+[ OK ] templates                    /mnt/data/adxc-demo-2.0.0-rc1/templates
+[ OK ] commands                     /mnt/data/adxc-demo-2.0.0-rc1/commands
+[ OK ] install.sh                   /mnt/data/adxc-demo-2.0.0-rc1/install.sh
+
+[ OK ] Runtime readiness: READY

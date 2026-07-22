@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# aDXC version audit
+# -----------------------------------------------------------------------------
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADXC_ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+source "${ADXC_ROOT_DIR}/lib/adxc-common.sh"
+
+adxc_print_header "aDXC VERSION AUDIT"
+printf 'Expected version                : %s\n' "${ADXC_VERSION}"
+printf 'Installation                    : %s\n\n' "${ADXC_ROOT_DIR}"
+
+warnings=0
+while IFS= read -r match; do
+    [[ -n "${match}" ]] || continue
+    printf '%b[WARN]%b %s\n' "${ADXC_YELLOW}" "${ADXC_RESET}" "${match}"
+    warnings=$((warnings + 1))
+done < <(grep -RIn --exclude-dir=logs --exclude='PACKAGE_TREE.txt' --exclude='*.tar.gz' '1\.0\.[0-9]' "${ADXC_ROOT_DIR}" 2>/dev/null || true)
+
+if [[ "${warnings}" -eq 0 ]]; then
+    adxc_ok "Version audit clean"
+else
+    adxc_warn "Review version warnings above"
+fi

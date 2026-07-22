@@ -1,0 +1,16 @@
+============================================================
+aDXC COMMAND REPOSITORY HELP - Version 2.0.0-rc1
+============================================================
+
+Purpose:
+  The command repository stores reusable command and script metadata.
+
+Implementation Types:
+  command    Approved shell command.
+  script     Approved external script.
+  none       Intentionally unconfigured operation.
+
+Usage:
+  adxc-cmd
+  adxc-cmd --list
+  adxc-cmd --show <name>

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# aDXC OS support view
+# -----------------------------------------------------------------------------
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADXC_ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+source "${ADXC_ROOT_DIR}/lib/adxc-common.sh"
+
+adxc_print_header "aDXC OS SUPPORT VIEW"
+printf 'Version                         : %s\n' "${ADXC_VERSION}"
+printf 'Hostname                        : %s\n' "$(hostname 2>/dev/null || printf unknown)"
+printf 'Kernel                          : %s\n' "$(uname -r 2>/dev/null || printf unknown)"
+if [[ -f /etc/os-release ]]; then
+    # shellcheck source=/dev/null
+    source /etc/os-release
+    printf 'Operating System                : %s\n' "${PRETTY_NAME:-unknown}"
+fi
+printf '\nThis view provides operating system context for support teams.\n'

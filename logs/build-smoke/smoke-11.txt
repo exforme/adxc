@@ -1,0 +1,7 @@
+============================================================
+aDXC VERSION AUDIT
+============================================================
+Expected version                : 2.0.0-rc1
+Installation                    : /mnt/data/adxc-demo-2.0.0-rc1
+
+[ OK ] Version audit clean

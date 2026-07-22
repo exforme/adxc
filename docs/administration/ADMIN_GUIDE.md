@@ -1,0 +1,3 @@
+# Administration
+
+Use adxc-admin.

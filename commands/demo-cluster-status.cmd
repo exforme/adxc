@@ -1,0 +1,6 @@
+COMMAND_NAME="demo-cluster-status"
+COMMAND_TYPE="command"
+COMMAND_DESCRIPTION="Demo cluster status command"
+COMMAND_ENABLED="YES"
+COMMAND_STATUS="ACTIVE"
+COMMAND_LINE="echo DEMO: cluster status would be collected here"

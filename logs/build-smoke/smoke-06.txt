@@ -1,0 +1,17 @@
+============================================================
+aDXC ADMINISTRATION CONSOLE
+============================================================
+Version                         : 2.0.0-rc1
+Role                            : administrator
+Purpose                         : Configure, validate and govern profiles
+
+ADMINISTRATION AREAS
+  Profile Management            Create, review, validate and export profiles
+  Command Management            Review command/script metadata
+  Operation Configuration       Bind operations to command/script/none
+  Validation                    Verify profile readiness
+  Export / Import               Move profile-owned configuration
+  User Administration           Manage operator/administrator role access
+  Documentation Center          docs/README.md
+
+Administrator workflow: Create Profile -> Configure Operations -> Validate -> Operate -> Export

@@ -1,0 +1,19 @@
+============================================================
+aDXC ADMINISTRATION CONSOLE HELP - Version 2.0.0-rc1
+============================================================
+
+Usage:
+  adxc-admin
+      Show the administration dashboard.
+
+  adxc-admin --help
+      Show this help.
+
+Administration Areas:
+  Profile Management        Create and manage operational profiles.
+  Command Management        Review command/script metadata.
+  Operation Configuration   Bind operations to command, script or none.
+  Validation                Verify readiness before operator use.
+  Export / Import           Move profile-owned configuration.
+  User Administration       Manage operator and administrator roles.
+  Documentation Center      Open local framework guidance.

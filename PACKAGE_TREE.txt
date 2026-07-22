@@ -1,0 +1,91 @@
+adxc-demo-2.0.0-rc1/
+MANIFEST.md
+PACKAGE_TREE.txt
+README.md
+RELEASE_NOTES.md
+VERSION
+admin/
+  adxc-disable-user.sh
+  adxc-enable-user.sh
+bin/
+  adxc
+  adxc-admin
+  adxc-cmd
+  adxc-help
+  adxc-os
+  adxc-version-audit
+commands/
+  demo-cluster-status.cmd
+docs/
+  README.md
+  administration/
+    ADMIN_GUIDE.md
+  architecture/
+    ARCHITECTURE.md
+  demo/
+    CUSTOMER_DEMO_STORYLINE_ROADMAP.md
+    DEMO_READINESS_DEFECTS.md
+  development/
+    README.md
+  guides/
+    README.md
+  install/
+    INSTALL.md
+  operations/
+    OPERATOR_GUIDE.md
+etc/
+  adxc.conf
+install.sh
+lib/
+  adxc-colors.sh
+  adxc-common.sh
+  adxc-dashboard-miqm.sh
+  adxc-validation.sh
+logs/
+  build-smoke/
+    smoke-01.txt
+    smoke-02.txt
+    smoke-03.txt
+    smoke-04.txt
+    smoke-05.txt
+    smoke-06.txt
+    smoke-07.txt
+    smoke-08.txt
+    smoke-09.txt
+    smoke-10.txt
+    smoke-11.txt
+package/
+  build_adxc_demo_2_0_0.py
+profiles/
+  GENERIC_MW_EXAMPLE/
+    operations/
+    profile.conf
+  MQ_MIQM_EXAMPLE/
+    commands/
+    logs/
+    operations/
+      checks.conf
+      control.conf
+      maintenance.conf
+      troubleshooting.conf
+    profile.conf
+    scripts/
+  MQ_STANDALONE_EXAMPLE/
+    operations/
+    profile.conf
+scripts/
+templates/
+  generic_middleware/
+    operations/
+  mq_miqm/
+    dashboards/
+    operations/
+      checks.conf
+      control.conf
+      maintenance.conf
+      troubleshooting.conf
+    template.conf
+  mq_standalone/
+    operations/
+test/
+uninstall.sh

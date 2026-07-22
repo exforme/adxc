@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# aDXC help center
+# -----------------------------------------------------------------------------
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADXC_ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+source "${ADXC_ROOT_DIR}/lib/adxc-common.sh"
+
+adxc_print_header "aDXC HELP CENTER - Version ${ADXC_VERSION}"
+cat <<HELP
+
+Purpose:
+  aDXC is a profile-driven middleware operations toolkit.
+
+Core Concept:
+  Template -> Profile -> Operations -> Command | Script | None
+
+Common Commands:
+  adxc              Operator dashboard
+  adxc-admin        Administration console
+  adxc-cmd          Command repository
+  adxc-help         Help center
+
+Topics:
+  install           See docs/install/INSTALL.md
+  architecture      See docs/architecture/ARCHITECTURE.md
+  administration    See docs/administration/ADMIN_GUIDE.md
+  operations        See docs/operations/OPERATOR_GUIDE.md
+  demo              See docs/demo/CUSTOMER_DEMO_STORYLINE_ROADMAP.md
+
+Demo Message:
+  Administrators configure and validate. Operators execute approved workflows.
+HELP

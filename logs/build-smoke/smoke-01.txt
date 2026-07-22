@@ -1,0 +1,27 @@
+============================================================
+aDXC INSTALLER - Version 2.0.0-rc1
+============================================================
+
+Purpose:
+  Install or verify the aDXC profile-driven middleware operations toolkit.
+
+Usage:
+  ./install.sh
+      Install or refresh /opt/adxc.
+
+  ./install.sh --install [install-dir]
+      Install into explicit directory.
+
+  ./install.sh --verify [install-dir]
+      Verify runtime structure.
+
+  ./install.sh --activate-root [install-dir]
+      Install and create root command links.
+
+  ./install.sh --help
+      Show this help.
+
+Examples:
+  sudo ./install.sh
+  sudo ./install.sh --install /opt/adxc
+  ./install.sh --verify /opt/adxc

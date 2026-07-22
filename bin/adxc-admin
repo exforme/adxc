@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# aDXC administration console
+# -----------------------------------------------------------------------------
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADXC_ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+source "${ADXC_ROOT_DIR}/lib/adxc-common.sh"
+
+show_help() {
+    adxc_print_header "aDXC ADMINISTRATION CONSOLE HELP - Version ${ADXC_VERSION}"
+    cat <<HELP
+
+Usage:
+  adxc-admin
+      Show the administration dashboard.
+
+  adxc-admin --help
+      Show this help.
+
+Administration Areas:
+  Profile Management        Create and manage operational profiles.
+  Command Management        Review command/script metadata.
+  Operation Configuration   Bind operations to command, script or none.
+  Validation                Verify readiness before operator use.
+  Export / Import           Move profile-owned configuration.
+  User Administration       Manage operator and administrator roles.
+  Documentation Center      Open local framework guidance.
+HELP
+}
+
+show_dashboard() {
+    adxc_require_administrator
+    adxc_print_header "aDXC ADMINISTRATION CONSOLE"
+    printf 'Version                         : %s\n' "${ADXC_VERSION}"
+    printf 'Role                            : administrator\n'
+    printf 'Purpose                         : Configure, validate and govern profiles\n\n'
+    printf '%bADMINISTRATION AREAS%b\n' "${ADXC_CYAN}" "${ADXC_RESET}"
+    printf '  Profile Management            Create, review, validate and export profiles\n'
+    printf '  Command Management            Review command/script metadata\n'
+    printf '  Operation Configuration       Bind operations to command/script/none\n'
+    printf '  Validation                    Verify profile readiness\n'
+    printf '  Export / Import               Move profile-owned configuration\n'
+    printf '  User Administration           Manage operator/administrator role access\n'
+    printf '  Documentation Center          docs/README.md\n\n'
+    printf 'Administrator workflow: Create Profile -> Configure Operations -> Validate -> Operate -> Export\n'
+}
+
+case "${1:-}" in
+    --help|-h|help)
+        show_help
+        ;;
+    *)
+        show_dashboard
+        ;;
+esac

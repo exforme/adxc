@@ -1,0 +1,11 @@
+============================================================
+aDXC COMMAND REPOSITORY
+============================================================
+Version                         : 2.0.0-rc1
+Repository                      : /mnt/data/adxc-demo-2.0.0-rc1/commands
+Purpose                         : Reusable command/script metadata
+
+AVAILABLE COMMAND OBJECTS
+  demo-cluster-status.cmd
+
+Demo Message: Operations stay stable. Profiles choose implementation.

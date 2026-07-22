@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# aDXC operator console
+# -----------------------------------------------------------------------------
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADXC_ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+source "${ADXC_ROOT_DIR}/lib/adxc-common.sh"
+source "${ADXC_ROOT_DIR}/lib/adxc-dashboard-miqm.sh"
+
+show_help() {
+    adxc_print_header "aDXC OPERATIONS CONSOLE HELP - Version ${ADXC_VERSION}"
+    cat <<HELP
+
+Usage:
+  adxc
+      Show operator dashboard.
+
+  adxc <PROFILE>
+      Show profile dashboard.
+
+Examples:
+  adxc
+  adxc MQ_MIQM_EXAMPLE
+
+Demo Message:
+  Operators see approved actions. Administrators own configuration.
+HELP
+}
+
+show_root_dashboard() {
+    adxc_print_header "aDXC OPERATIONS CONSOLE"
+    printf 'Version                         : %s\n' "${ADXC_VERSION}"
+    printf 'Framework                       : Profile-Driven Middleware Operations\n'
+    printf 'Installation                    : %s\n' "${ADXC_ROOT_DIR}"
+    printf 'Demo Readiness                  : %b2.0 RC CANDIDATE%b\n\n' "${ADXC_YELLOW}" "${ADXC_RESET}"
+
+    printf '%bFRAMEWORK SUMMARY%b\n' "${ADXC_CYAN}" "${ADXC_RESET}"
+    printf '  Templates Available           : %s\n' "$(find "${ADXC_TEMPLATES_DIR}" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)"
+    printf '  Profiles Available            : %s\n' "$(find "${ADXC_PROFILES_DIR}" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)"
+    printf '  Command Definitions           : %s\n' "$(find "${ADXC_COMMANDS_DIR}" -maxdepth 1 -type f 2>/dev/null | wc -l)"
+    printf '\n%bQUICK COMMANDS%b\n' "${ADXC_CYAN}" "${ADXC_RESET}"
+    printf '  adxc-admin                    Administration console\n'
+    printf '  adxc-cmd                      Command repository\n'
+    printf '  adxc-help                     Help center\n'
+    printf '  docs/README.md                Documentation entry point\n'
+    printf '\nDemo flow: install -> verify -> help -> dashboard -> admin -> profile -> operations\n'
+}
+
+main() {
+    case "${1:-}" in
+        --help|-h|help)
+            show_help
+            ;;
+        "")
+            show_root_dashboard
+            ;;
+        *)
+            adxc_miqm_profile_dashboard "$1"
+            ;;
+    esac
+}
+
+main "$@"
